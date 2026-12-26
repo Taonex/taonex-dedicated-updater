@@ -1,0 +1,40 @@
+[Unit]
+Description=Taonex dedicated control-plane anonymous release fetcher (zero-privacy blind stage)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=tnx-updater
+Group=tnx-updater
+UMask=0022
+WorkingDirectory=/opt/taonex-dedicated
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /opt/taonex-dedicated/bin/taonex-dedicated-updater.mjs fetch
+
+# Hardened privilege & filesystem boundary:
+# Networked fetcher has zero privileges and an empty read-only tmpfs over /var/lib and /run,
+# making every tenant's instance.db, vault.key, SSH config, and workspace invisible at the kernel mount-namespace level.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+TemporaryFileSystem=/var/lib:ro
+TemporaryFileSystem=/run:ro
+BindReadOnlyPaths=-/run/systemd/resolve
+InaccessiblePaths=-/etc/taonex -/opt/taonex
+ReadWritePaths=/opt/taonex-dedicated/releases /opt/taonex-dedicated/staged /opt/taonex-dedicated/status
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+ProtectProc=invisible
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+LockPersonality=yes
+RemoveIPC=yes
+MemoryMax=256M
+TasksMax=16
+TimeoutStartSec=120

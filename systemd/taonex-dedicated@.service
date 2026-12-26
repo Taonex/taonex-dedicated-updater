@@ -1,0 +1,47 @@
+[Unit]
+Description=Taonex private control plane %i
+After=local-fs.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+User=tnx-cp-%i
+Group=tnx-cp-%i
+UMask=0077
+StateDirectory=tnx-cp-%i
+StateDirectoryMode=0700
+RuntimeDirectory=tnx-cp-%i
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=restart
+WorkingDirectory=/var/lib/tnx-cp-%i
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /opt/taonex-dedicated/current/taonex-dedicated.mjs /etc/taonex-dedicated/%i.json
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+ProtectProc=invisible
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+LockPersonality=yes
+RemoveIPC=yes
+InaccessiblePaths=-/var/lib/taonex -/etc/taonex -/opt/taonex -/run/taonex-gate -/run/podman -/run/docker.sock -/run/dbus -/run/systemd/private -/run/taonex-signer
+CPUQuota=40%
+MemoryHigh=320M
+MemoryMax=448M
+TasksMax=48
+LimitCORE=0
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,31 @@
+[Unit]
+Description=Taonex dedicated control-plane offline atomic release applier & auto-rollback
+After=local-fs.target
+
+[Service]
+Type=oneshot
+UMask=0022
+WorkingDirectory=/opt/taonex-dedicated
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /opt/taonex-dedicated/bin/taonex-dedicated-updater.mjs apply
+
+# Two-way physical isolation:
+# 1. PrivateNetwork=yes + RestrictAddressFamilies=AF_UNIX ensures 100% air-gapped execution (zero IP network stack).
+# 2. TemporaryFileSystem=/var/lib:ro mounts an empty read-only tmpfs over /var/lib inside this namespace,
+#    so even UID 0 cannot see or open any tenant's /var/lib/tnx-cp-*/instance.db, vault.key, or /var/lib/tnx-vol-* workspace.
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+TemporaryFileSystem=/var/lib:ro
+InaccessiblePaths=-/etc/taonex -/run/taonex-signer -/run/taonex-gate
+ReadWritePaths=/opt/taonex-dedicated -/opt/taonex/tenant
+RestrictSUIDSGID=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+LockPersonality=yes
+MemoryMax=256M
+TasksMax=24
+TimeoutStartSec=90

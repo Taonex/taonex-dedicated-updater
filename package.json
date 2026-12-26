@@ -1,0 +1,36 @@
+{
+  "name": "@taonex/dedicated-updater",
+  "version": "0.1.0",
+  "description": "Zero-dependency, zero-privacy-leak two-stage Ed25519 verified auto-updater and systemd mount-namespace isolation suite for decentralized per-VM control planes.",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "taonex-dedicated-updater": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "systemd",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "homepage": "https://taonex.cloud",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/updater.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

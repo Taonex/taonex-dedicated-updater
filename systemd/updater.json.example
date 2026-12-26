@@ -1,0 +1,8 @@
+{
+  "manifestUrl": "<SET_STATIC_RELEASE_MANIFEST_URL>",
+  "channel": "stable",
+  "mode": "auto",
+  "delayHours": 48,
+  "keepReleases": 3,
+  "healthTimeoutMs": 15000
+}

@@ -1,0 +1,10 @@
+[Unit]
+Description=Immediate trigger when a verified Taonex release is staged or approved
+
+[Path]
+PathModified=/opt/taonex-dedicated/staged/ready.json
+PathModified=/etc/taonex-dedicated/approved-version
+Unit=taonex-dedicated-apply.service
+
+[Install]
+WantedBy=multi-user.target
