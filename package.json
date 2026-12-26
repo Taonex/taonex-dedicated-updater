@@ -2,7 +2,7 @@
   "name": "@taonex/dedicated-updater",
   "version": "0.1.0",
   "description": "Zero-dependency, zero-privacy-leak two-stage Ed25519 verified auto-updater and systemd mount-namespace isolation suite for decentralized per-VM control planes.",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "PolyForm-Small-Business-1.0.0",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -19,10 +19,15 @@
     "dist",
     "systemd",
     "LICENSE",
+    "NOTICE",
     "README.md"
   ],
   "engines": {
     "node": ">=22.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Taonex/taonex-dedicated-updater.git"
   },
   "homepage": "https://taonex.cloud",
   "scripts": {

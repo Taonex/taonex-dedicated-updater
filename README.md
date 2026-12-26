@@ -4,11 +4,11 @@ Zero-dependency, **zero-privacy-leak** automatic release verifier, atomic applie
 
 面向下放式独立 VM 专属控制面的**零依赖、零隐私接触**两段式自动更新与内核沙箱隔离底座。
 
-## License / 开源与商业授权说明
+## License / 开源与商业授权说明 (`PolyForm-Small-Business-1.0.0`)
 
-Released under the **Taonex Non-Commercial & Personal Use License 1.0** (see [`LICENSE`](./LICENSE)):
-- **个人非商业自用与安全审计免费**：个人开发者自建节点、学术研究以及客户安全团队审计代码免费开放。
-- **商业使用需获取授权**：任何营利性企业生产部署、商业团队托管分发、或将其集成至商业产品 / SaaS 服务均需联系 Taonex（https://taonex.cloud）获取商业授权。
+Licensed under the standard **[PolyForm Small Business License 1.0.0](./LICENSE)** (SPDX: `PolyForm-Small-Business-1.0.0`; see also [`NOTICE`](./NOTICE)):
+- **个人、客户安全审计与小微团队免费**：个人开发者自建节点、客户安全团队源码审计，以及总人数少于 100 人且上一财年营收低于 100 万美元（按通胀调整）的小型团队可免费使用。
+- **中大型企业与商业分发需商业授权**：人数达 100 人或年营收达门槛以上的企业生产部署，或将其打包进商业产品 / 托管服务，请联系 Taonex（https://taonex.cloud）获取商业授权。
 
 ## Orthogonal 3-Process Trust Model / 三进程正交信任边界
 
